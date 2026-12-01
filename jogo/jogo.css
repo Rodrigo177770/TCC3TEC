@@ -47,7 +47,7 @@ button {
     background-color: #e60000;
     color: #ffffff;
     border: none;
-    padding: 8px 16px;
+    padding: 12px 19px;
     border-radius: 5px;
     font-weight: bold;
     cursor: pointer;
@@ -56,6 +56,7 @@ button {
 
 button:hover {
     background-color: #b30000;
+    margin-left: auto;
 }
 
 
@@ -172,7 +173,7 @@ button:hover {
 
 .btn-secundario {
     background-color: red;
-    border: 2px solid var(--borda-metal);
+    border: 7px solid var(--borda-metal);
     color: var(--texto-branco);
     padding: 12px 28px;
     text-decoration: none;
@@ -187,4 +188,59 @@ button:hover {
     border-color: var(--neon-laranja);
     background-color: rgba(255, 85, 0, 0.05);
     cursor: pointer;
+}
+.regras-container {
+    background-color: #141414;
+    border: 2px solid #e60000;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 380px;
+    width: 100%;
+    margin-top: 48px; /* Alinha o topo das regras com o painel de controle */
+    box-shadow: 0 0 15px rgba(230, 0, 0, 0.15);
+}
+
+.regras-container h2 {
+    color: #e60000;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 20px;
+    margin-bottom: 18px;
+    letter-spacing: 1.5px;
+}
+
+.regras-container ul {
+    list-style-type: none;
+}
+
+.regras-container li {
+    background-color: #1a1a1a;
+    border-left: 4px solid #e60000;
+    margin-bottom: 10px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.regras-container li:last-child {
+    margin-bottom: 0;
+}
+
+.regras-container strong {
+    color: #ff3333;
+}
+
+/* Responsividade: empilha em telas pequenas (celulares/tablets) */
+@media (max-width: 850px) {
+    .layout-principal {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .regras-container {
+        margin-top: 0;
+        max-width: 400px;
+    }
 }
