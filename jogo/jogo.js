@@ -1,4 +1,3 @@
-
 const imagensCartas = [
     '../images/peca1.png',
     '../images/peca2.png',
@@ -27,7 +26,6 @@ let intervaloTempo = null;
 let jogoIniciado = false;
 
 function iniciarJogo() {
-    
     tabuleiro.innerHTML = '';
     primeiraCarta = null;
     segundaCarta = null;
@@ -40,11 +38,9 @@ function iniciarJogo() {
     atualizarDisplayTempo();
     modalFim.classList.add('oculto');
 
-    
     const baralho = [...imagensCartas, ...imagensCartas];
     baralho.sort(() => Math.random() - 0.5);
 
-    
     baralho.forEach((caminhoImagem) => {
         const carta = document.createElement('div');
         carta.classList.add('carta');
@@ -86,7 +82,6 @@ function virarCarta() {
     if (bloqueioTabuleiro) return;
     if (this === primeiraCarta) return;
 
-    
     if (!jogoIniciado) {
         iniciarCronometro();
     }
@@ -109,7 +104,6 @@ function verificarPar() {
         desativarCartas();
         paresEncontrados++;
 
-        
         if (paresEncontrados === imagensCartas.length) {
             clearInterval(intervaloTempo);
             setTimeout(() => finalizarJogo(true), 400); 
@@ -146,25 +140,25 @@ function finalizarJogo(venceu) {
         mensagemTitulo.textContent = "Parabéns!";
         mensagemTexto.textContent = `Você completou o jogo da memória faltando ${tempoRestante} segundos, e ganhou 15% de desconto em serviços!`;
         
-        
-        btnJogarNovamente.textContent = "Resgatar";
+        btnJogarNovamente.textContent = "Resgatar no WhatsApp";
         btnJogarNovamente.disabled = false;
-        btnJogarNovamente.style.backgroundColor = "#e60000";
+        btnJogarNovamente.style.backgroundColor = "#25D366"; // Verde do WhatsApp
         btnJogarNovamente.style.cursor = "pointer";
         btnJogarNovamente.onclick = () => {
-            window.location.href = '../index.html';
+            window.location.href = 'https://wa.me/45999271563';
+
+
         };
     } else {
         mensagemTitulo.textContent = "Não foi dessa vez";
         mensagemTexto.textContent = "O tempo de 1 minuto acabou. Tente novamente!";
-        
         
         btnJogarNovamente.textContent = "Jogar Novamente";
         btnJogarNovamente.disabled = false;
         btnJogarNovamente.style.backgroundColor = "#e60000";
         btnJogarNovamente.style.cursor = "pointer";
         btnJogarNovamente.onclick = () => {
-            window.location.href = '../index.html';
+            iniciarJogo(); // Reinicia o jogo na mesma tela (ou troque para window.location.href = '../index.html' se preferir voltar ao início)
         };
     }
 
@@ -172,6 +166,5 @@ function finalizarJogo(venceu) {
 }
 
 btnReiniciar.addEventListener('click', iniciarJogo);
-
 
 iniciarJogo();
